@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mental Health Companion</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top left, #f9fafb, #e5f3ff);
+        color: #111827;
+        display: flex;
+        flex-direction: column;
+      }
+      .shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .top-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 32px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.45);
+        backdrop-filter: blur(14px);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.9),
+          rgba(239, 246, 255, 0.9)
+        );
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #38bdf8, #4f46e5);
+        padding: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+      }
+      .brand-mark-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        background: #eff6ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+        color: #1d4ed8;
+      }
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .brand-title {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .brand-sub {
+        font-size: 11px;
+        color: #6b7280;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        color: #6b7280;
+      }
+      .pill-soft {
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #e0f2fe;
+        color: #0369a1;
+        font-weight: 600;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pill-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.24);
+      }
+
+      .main {
+        flex: 1;
+        padding: 20px 28px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .page-header-left {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .page-kicker {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #6b7280;
+      }
+      .page-title {
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .page-subtitle {
+        font-size: 12px;
+        color: #6b7280;
+        max-width: 420px;
+      }
+      .page-header-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+        font-size: 11px;
+        color: #6b7280;
+      }
+      .page-tagline {
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #eef2ff;
+        color: #4f46e5;
+        font-weight: 500;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+        gap: 18px;
+        align-items: flex-start;
+      }
+      @media (max-width: 980px) {
+        .content-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 18px;
+        padding: 16px 18px 18px;
+        border: 1px solid rgba(209, 213, 219, 0.9);
+        box-shadow: 0 18px 40px rgba(148, 163, 184, 0.25);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .pill {
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        background: #e0f2fe;
+        color: #0369a1;
+        border: 1px solid #bae6fd;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 4px 0 0;
+      }
+      .subtitle {
+        font-size: 12px;
+        color: #6b7280;
+        margin-bottom: 12px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      @media (max-width: 640px) {
+        .grid-2 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .field {
+        margin-bottom: 10px;
+      }
+      label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #374151;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 4px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border-radius: 11px;
+        border: 1px solid #d1d5db;
+        padding: 8px 10px;
+        font-size: 13px;
+        outline: none;
+        transition: border 0.14s, box-shadow 0.14s, background 0.14s,
+          transform 0.06s;
+        background: #f9fafb;
+        color: #111827;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #9ca3af;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.2);
+        transform: translateY(-0.5px);
+        background: #ffffff;
+      }
+      textarea {
+        min-height: 76px;
+        resize: vertical;
+      }
+      .hint {
+        font-size: 10px;
+        color: #6b7280;
+        margin-top: 3px;
+      }
+      .actions {
+        margin-top: 12px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 9px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: white;
+        box-shadow: 0 12px 30px rgba(79, 70, 229, 0.35);
+        transition: transform 0.09s ease-out, box-shadow 0.12s ease-out,
+          background 0.15s ease-out;
+      }
+      button:hover {
+        transform: translateY(-1px) translateZ(0);
+        box-shadow: 0 16px 40px rgba(79, 70, 229, 0.4);
+      }
+      button:disabled {
+        opacity: 0.7;
+        cursor: default;
+        transform: none;
+        box-shadow: 0 10px 25px rgba(148, 163, 184, 0.4);
+      }
+      .secondary {
+        background: transparent;
+        color: #374151;
+        box-shadow: none;
+        border: 1px dashed #cbd5e1;
+      }
+      .badge-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 5px;
+      }
+      .chip {
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+      }
+      .output-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      .status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.19);
+      }
+      .status-text {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #6b7280;
+        font-weight: 600;
+      }
+      .advice {
+        margin-top: 8px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #374151;
+        max-height: 520px;
+        overflow: auto;
+      }
+      .advice h2,
+      .advice h3 {
+        margin-top: 10px;
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+      .advice ul {
+        margin: 4px 0 4px 18px;
+        padding: 0;
+      }
+      .advice li {
+        margin-bottom: 3px;
+      }
+      .placeholder {
+        margin-top: 10px;
+        font-size: 13px;
+        color: #9ca3af;
+      }
+      .tiny {
+        font-size: 10px;
+        color: #9ca3af;
+        margin-top: 6px;
+      }
+      .loading-bar {
+        margin-top: 10px;
+        height: 3px;
+        border-radius: 999px;
+        background: #e5e7eb;
+        overflow: hidden;
+      }
+      .loading-bar-inner {
+        width: 45%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #4f46e5, #8b5cf6, #22c55e);
+        animation: pulse 0.95s ease-in-out infinite alternate;
+      }
+      @keyframes pulse {
+        from {
+          transform: translateX(-5%);
+          opacity: 0.7;
+        }
+        to {
+          transform: translateX(70%);
+          opacity: 1;
+        }
+      }
+      .error {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #b91c1c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top-nav">
+        <div class="brand">
+          <div class="brand-mark">
+            <div class="brand-mark-inner">MH</div>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Mental Health Companion</div>
+            <div class="brand-sub">Gentle daily reflections with Gemini</div>
+          </div>
+        </div>
+        <div class="nav-right">
+          <span>Private to this browser</span>
+          <span class="pill-soft">
+            <span class="pill-dot"></span>
+            Aryan's Proprietary mdoel API connected
+          </span>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="page-header">
+          <div class="page-header-left">
+            <span class="page-kicker">Daily check‑in</span>
+            <span class="page-title">How are you doing today?</span>
+            <span class="page-subtitle">
+              Take a minute to describe how you feel. We’ll turn this into
+              simple, kind suggestions for the next few days.
+            </span>
+          </div>
+          <div class="page-header-right">
+            <span class="page-tagline">Built by Aryan with love</span>
+            <span>Use it once a day, or whenever you need a reset.</span>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div class="pill">Check‑in form</div>
+                <h1>Your current state</h1>
+              </div>
+            </div>
+            <p class="subtitle">
+              Share how you’re feeling, what’s on your mind, and what you hope
+              will feel a little lighter soon.
+            </p>
+
+            <form id="checkin-form">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="mood">
+                    Mood right now
+                    <span>e.g. calm, anxious, tired</span>
+                  </label>
+                  <input
+                    id="mood"
+                    name="mood"
+                    type="text"
+                    placeholder="A few words about how you feel"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="stressLevel">
+                    Stress level (1–10)
+                    <span id="stress-value">5</span>
+                  </label>
+                  <input
+                    id="stressLevel"
+                    name="stressLevel"
+                    type="range"
+                    min="1"
+                    max="10"
+                    value="5"
+                  />
+                  <div class="badge-row">
+                    <span class="chip">1–3: low</span>
+                    <span class="chip">4–6: moderate</span>
+                    <span class="chip">7–10: high</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="sleepHours">
+                    Average sleep last few nights
+                    <span>hours</span>
+                  </label>
+                  <input
+                    id="sleepHours"
+                    name="sleepHours"
+                    type="number"
+                    min="0"
+                    max="16"
+                    step="0.5"
+                    placeholder="e.g. 6.5"
+                  />
+                </div>
+                <div class="field">
+                  <label for="socialConnection">
+                    Feeling of connection
+                    <span></span>
+                  </label>
+                  <select id="socialConnection" name="socialConnection">
+                    <option value="not sure" selected>
+                      Not sure / it depends
+                    </option>
+                    <option value="very connected">Very connected</option>
+                    <option value="somewhat connected">Somewhat connected</option>
+                    <option value="a bit isolated">A bit isolated</option>
+                    <option value="very isolated">Very isolated</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="workPressure">
+                  Work / study / life pressure
+                  <span></span>
+                </label>
+                <select id="workPressure" name="workPressure">
+                  <option value="manageable" selected>Manageable</option>
+                  <option value="building up">Building up</option>
+                  <option value="quite intense">Quite intense</option>
+                  <option value="overwhelming">Overwhelming</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="mainConcern">
+                  Main thing on your mind
+                  <span>free text</span>
+                </label>
+                <textarea
+                  id="mainConcern"
+                  name="mainConcern"
+                  placeholder="What’s worrying you most, or feels heaviest right now?"
+                  required
+                ></textarea>
+                <div class="hint">
+                  You can keep this as short or detailed as you like.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="goals">
+                  What would you like to feel or change?
+                  <span>optional</span>
+                </label>
+                <textarea
+                  id="goals"
+                  name="goals"
+                  placeholder="e.g. feel less on edge, sleep better, stop overthinking, feel more motivated…"
+                ></textarea>
+              </div>
+
+              <div class="actions">
+                <button type="submit" id="submit-btn">
+                  <span id="btn-label">Get gentle guidance</span>
+                </button>
+                <button type="button" class="secondary" id="clear-btn">
+                  Reset answers
+                </button>
+              </div>
+              <div class="tiny">
+                This is not medical advice and doesn’t replace professional
+                care. If you’re in crisis or at risk of harm, please contact
+                local emergency services or a trusted helpline immediately.
+              </div>
+              <div id="form-error" class="error" style="display: none"></div>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div class="pill">Aryan's Advice</div>
+                <h1>Your suggested next steps</h1>
+              </div>
+            </div>
+            <p class="subtitle">
+              Once you submit, this panel fills with small, specific actions and
+              routines you can try over the next 1–3 days.
+            </p>
+
+            <div class="output-header">
+              <div>
+                <div class="status-text">Status</div>
+                <div style="font-size: 12px; color: #374151; font-weight: 500">
+                  Live connection to the guidance light
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px">
+                <div class="status-dot" id="status-dot"></div>
+                <span class="status-text" id="status-label">Ready</span>
+              </div>
+            </div>
+
+            <div
+              id="loading-indicator"
+              class="loading-bar"
+              style="display: none"
+            >
+              <div class="loading-bar-inner"></div>
+            </div>
+            <div id="advice" class="advice">
+              <div class="placeholder">
+                Your personalized guidance will appear here once you submit your
+                check-in. Think of this as a calm, practical friend helping you
+                decide a few kind next steps.
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const form = document.getElementById("checkin-form");
+      const stressRange = document.getElementById("stressLevel");
+      const stressValue = document.getElementById("stress-value");
+      const adviceEl = document.getElementById("advice");
+      const statusDot = document.getElementById("status-dot");
+      const statusLabel = document.getElementById("status-label");
+      const loadingIndicator = document.getElementById("loading-indicator");
+      const submitBtn = document.getElementById("submit-btn");
+      const btnLabel = document.getElementById("btn-label");
+      const clearBtn = document.getElementById("clear-btn");
+      const formError = document.getElementById("form-error");
+
+      stressRange.addEventListener("input", () => {
+        stressValue.textContent = stressRange.value;
+      });
+
+      function setStatus({ state, message }) {
+        statusLabel.textContent = message;
+        if (state === "ready") {
+          statusDot.style.background = "#22c55e";
+          statusDot.style.boxShadow = "0 0 0 4px rgba(34,197,94,0.12)";
+        } else if (state === "loading") {
+          statusDot.style.background = "#facc15";
+          statusDot.style.boxShadow = "0 0 0 4px rgba(250,204,21,0.16)";
+        } else if (state === "error") {
+          statusDot.style.background = "#ef4444";
+          statusDot.style.boxShadow = "0 0 0 4px rgba(239,68,68,0.18)";
+        }
+      }
+
+      function renderMarkdown(text) {
+        // Minimal, safe-ish markdown to HTML (headings + bullets + paragraphs)
+        const lines = text.split(/\r?\n/);
+        let html = "";
+        let inList = false;
+
+        for (let raw of lines) {
+          const line = raw.trim();
+          if (!line) {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            html += "<br/>";
+            continue;
+          }
+
+          if (line.startsWith("###")) {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            html += "<h3>" + line.replace(/^###\s*/, "") + "</h3>";
+          } else if (line.startsWith("##")) {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            html += "<h2>" + line.replace(/^##\s*/, "") + "</h2>";
+          } else if (line.startsWith("- ")) {
+            if (!inList) {
+              html += "<ul>";
+              inList = true;
+            }
+            html += "<li>" + line.substring(2) + "</li>";
+          } else {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            html += "<p>" + line + "</p>";
+          }
+        }
+        if (inList) html += "</ul>";
+        return html;
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        formError.style.display = "none";
+        formError.textContent = "";
+
+        const data = {
+          mood: document.getElementById("mood").value.trim(),
+          stressLevel: document.getElementById("stressLevel").value,
+          sleepHours: document.getElementById("sleepHours").value,
+          socialConnection:
+            document.getElementById("socialConnection").value,
+          workPressure: document.getElementById("workPressure").value,
+          mainConcern: document.getElementById("mainConcern").value.trim(),
+          goals: document.getElementById("goals").value.trim(),
+        };
+
+        if (!data.mood || !data.mainConcern) {
+          formError.textContent =
+            "Please share at least your current mood and main concern.";
+          formError.style.display = "block";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        btnLabel.textContent = "Thinking with Aryan's proprietary model";
+        loadingIndicator.style.display = "block";
+        setStatus({ state: "loading", message: "Generating guidance…" });
+
+        adviceEl.innerHTML =
+          '<div class="placeholder">Creating suggestions tailored to what you shared…</div>';
+
+        try {
+          const resp = await fetch("/api/advice", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+          });
+
+          if (!resp.ok) {
+            throw new Error("Request failed");
+          }
+
+          const json = await resp.json();
+          const text = json.advice || "No advice returned.";
+          adviceEl.innerHTML = renderMarkdown(text);
+          setStatus({ state: "ready", message: "Response received" });
+        } catch (err) {
+          console.error(err);
+          adviceEl.innerHTML =
+            '<div class="error">Something went wrong while contacting Gemini. Please check that your server is running and your API key is set, then try again.</div>';
+          setStatus({ state: "error", message: "Error from server" });
+        } finally {
+          submitBtn.disabled = false;
+          btnLabel.textContent = "Get gentle guidance";
+          loadingIndicator.style.display = "none";
+        }
+      });
+
+      clearBtn.addEventListener("click", () => {
+        form.reset();
+        stressRange.value = 5;
+        stressValue.textContent = "5";
+        adviceEl.innerHTML =
+          '<div class="placeholder">Your personalized guidance will appear here once you submit your check-in.</div>';
+        formError.style.display = "none";
+        formError.textContent = "";
+        setStatus({ state: "ready", message: "Ready" });
+      });
+    </script>
+  </body>
+  </html>
+
